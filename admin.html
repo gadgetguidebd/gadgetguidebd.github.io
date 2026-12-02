@@ -34,7 +34,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script>
-<script>
 const cfg=window.GADGET_CONFIG||{}, $=id=>document.getElementById(id);
 let db=null, rows=[];
 function message(id,msg,isError=false){const el=$(id);el.textContent=msg;el.classList.remove("hidden","error");if(isError)el.classList.add("error")}
