@@ -1,6 +1,5 @@
-// Supabase Project Settings > API থেকে Project URL এবং anon/public key বসান।
-// কখনো service_role key বা database password এখানে দেবেন না।
+// Supabase configuration
 window.GADGET_CONFIG = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+  url: "https://rjrflrjykgsqccaztmvq.supabase.co",
+  anonKey: "sb_publishable_wDj2ianJyQVR3IYKgiUl7w_21XXl08D"
 };
