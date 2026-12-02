@@ -71,7 +71,7 @@ footer a{color:var(--brand)}
 </head>
 <body>
 <div class="bar">লিংক থেকে কিনলে আমরা কমিশন পাই, আপনার দাম বাড়ে না।</div>
-<header><div class="wrap"><a class="logo" href="#top">গ্যাজেট গাইড বিডি</a><nav><a href="#products">রিভিউ</a><a href="#compare">তুলনা</a><a href="#how">কীভাবে যাচাই করি</a><a href="#faq">প্রশ্নোত্তর</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="#top">গ্যাজেট গাইড বিডি</a><nav><a href="#products">রিভিউ</a><a href="#compare">তুলনা</a><a href="#how">কীভাবে যাচাই করি</a><a href="#faq">প্রশ্নোত্তর</a><a href="admin.html">অ্যাডমিন</a></nav></div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -111,10 +111,12 @@ footer a{color:var(--brand)}
 যোগাযোগ: <a id="mail" href="#">আপনার@ইমেইল.com</a> · © গ্যাজেট গাইড বিডি
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
 // ===== এখানে নিজের তথ্য বদলান =====
 const SITE={facebook:"https://www.facebook.com/share/1Co2ksWqb9/",email:"example@email.com"};
-const PRODUCTS=[
+let PRODUCTS=[
 {cat:"ইয়ারবাড",icon:"🎧",name:"ওয়্যারলেস ইয়ারবাড (মডেল ১)",price:1500,rating:4.3,battery:"২০ ঘণ্টা",warranty:"৬ মাস",pros:["পরিষ্কার সাউন্ড","হালকা ডিজাইন"],pick:false,link:"#"},
 {cat:"ইয়ারবাড",icon:"🎧",name:"ওয়্যারলেস ইয়ারবাড (মডেল ২)",price:2200,rating:4.5,battery:"৩০ ঘণ্টা",warranty:"১ বছর",pros:["নয়েজ রিডাকশন","দ্রুত চার্জ"],pick:true,link:"#"},
 {cat:"পাওয়ার ব্যাংক",icon:"🔋",name:"১০,০০০ mAh পাওয়ার ব্যাংক",price:1200,rating:4.4,battery:"১০,০০০ mAh",warranty:"৬ মাস",pros:["স্লিম","ফাস্ট চার্জ সাপোর্ট"],pick:false,link:"#"},
@@ -139,7 +141,21 @@ function render(){
 document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.c;render()}});
 $("#q").addEventListener("input",render);$("#sort").addEventListener("change",render);
 $("#fb").href=SITE.facebook;$("#mail").href="mailto:"+SITE.email;$("#mail").textContent=SITE.email;
+async function loadSavedProducts(){
+ const cfg=window.GADGET_CONFIG||{};
+ if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_")||cfg.anonKey.includes("YOUR_")) return;
+ try{
+  const client=window.supabase.createClient(cfg.url,cfg.anonKey);
+  const {data,error}=await client.from("products").select("*").eq("published",true).order("created_at",{ascending:false});
+  if(error) throw error;
+  if(Array.isArray(data)&&data.length){
+   PRODUCTS=data.map(p=>({cat:p.category,icon:p.icon||"📦",name:p.name,price:Number(p.price)||0,rating:Number(p.rating)||0,battery:p.battery||"—",warranty:p.warranty||"—",pros:Array.isArray(p.pros)?p.pros:[],pick:!!p.pick,link:p.link||"#",image_url:p.image_url||""}));
+   render();
+  }else if(Array.isArray(data)){PRODUCTS=[];render();}
+ }catch(err){console.warn("Saved products could not be loaded:",err.message);}
+}
 render();
+loadSavedProducts();
 </script>
 </body>
 </html>
