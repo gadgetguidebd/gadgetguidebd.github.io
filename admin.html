@@ -1,54 +1,118 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>অ্যাডমিন প্যানেল | Gadget Guide BD</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{font-family:"Hind Siliguri",sans-serif;color:#17251e;background:#f3f6f4}*{box-sizing:border-box}body{margin:0}.top{background:#0b3d2e;color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}.wrap{max-width:1050px;margin:25px auto;padding:0 16px}.panel{background:white;border:1px solid #dce5e0;border-radius:14px;padding:20px;margin:16px 0}.hidden{display:none!important}h1,h2{margin:0 0 12px}.muted{color:#64746b}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}label{display:block;font-weight:700;font-size:14px}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:8px;font:inherit;margin-top:5px;background:white;color:#17251e}textarea{min-height:70px}.wide{grid-column:1/-1}button,.btn{border:0;border-radius:8px;padding:10px 16px;background:#0b6b4f;color:white;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.secondary{background:#e6f2ec;color:#0b6b4f}.danger{background:#b42318}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{padding:10px;border-radius:8px;background:#e6f2ec;margin:10px 0}.error{background:#fff0ef;color:#a21c14}.item{border-top:1px solid #e2e9e5;padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{display:block}.item small{color:#66756c}.pill{font-size:12px;border-radius:20px;background:#e6f2ec;padding:3px 9px}.pill.off{background:#fff1d6}.login{max-width:430px;margin:8vh auto}.help{font-size:14px;color:#5d6c63}@media(max-width:550px){.item{align-items:flex-start;flex-direction:column}}
-</style></head><body>
+:root{font-family:"Hind Siliguri",sans-serif;color:#17251e;background:#f3f6f4;--green:#0b6b4f;--dark:#0b3d2e;--line:#dce5e0}
+*{box-sizing:border-box}body{margin:0}.top{background:var(--dark);color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.wrap{max-width:1150px;margin:24px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;margin:15px 0;box-shadow:0 3px 12px #153b2910}.hidden{display:none!important}h1,h2,h3{margin:0 0 10px}h1{font-size:24px}h2{font-size:20px}.muted{color:#64746b}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}label{display:block;font-weight:700;font-size:14px}input,textarea,select{width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:8px;font:inherit;margin-top:5px;background:white;color:#17251e}input[type=checkbox]{width:auto}input[type=file]{padding:8px}textarea{min-height:70px}.wide{grid-column:1/-1}button,.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.secondary{background:#e6f2ec;color:var(--green)}.danger{background:#b42318}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.notice{padding:10px 12px;border-radius:8px;background:#e6f2ec;margin:10px 0}.error{background:#fff0ef;color:#a21c14}.item{border-top:1px solid #e2e9e5;padding:13px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.item strong{display:block}.item small{color:#66756c}.pill{font-size:12px;border-radius:20px;background:#e6f2ec;padding:3px 9px}.pill.off{background:#fff1d6}.login{max-width:430px;margin:8vh auto}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.stat{background:#f6faf7;border:1px solid var(--line);border-radius:11px;padding:14px}.stat span{display:block;color:#65746b;font-size:13px}.stat strong{font-size:25px;color:var(--dark)}.barrow{display:grid;grid-template-columns:85px 1fr 42px;gap:8px;align-items:center;margin:9px 0;font-size:13px}.barbg{height:11px;border-radius:20px;background:#e8efeb;overflow:hidden}.bar{height:100%;background:#0b805d;border-radius:20px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:15px}.filters{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:12px 0}.preview{width:72px;height:58px;object-fit:cover;border-radius:8px;background:#eef2ef}.smallnote{font-size:13px;color:#65746b}.empty{padding:12px;color:#65746b}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:650px){.twocol{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.item{align-items:flex-start}.wrap{margin:14px auto;padding:0 10px}.panel{padding:14px}.top{padding:13px}.barrow{grid-template-columns:70px 1fr 34px}}
+</style>
+</head>
+<body>
 <div class="top"><strong>Gadget Guide BD · Admin</strong><a class="btn secondary" href="index.html">ওয়েবসাইট দেখুন</a></div>
 <main class="wrap">
-<section id="loginBox" class="panel login"><h1>অ্যাডমিন লগইন</h1><p class="muted">অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
-<form id="loginForm"><label>ইমেইল<input id="email" type="email" autocomplete="username" required></label><br><label>পাসওয়ার্ড<input id="password" type="password" autocomplete="current-password" required></label><div class="actions"><button type="submit">লগইন</button></div></form><div id="loginMsg" class="notice hidden" role="status"></div></section>
+<section id="loginBox" class="panel login">
+  <h1>অ্যাডমিন লগইন</h1><p class="muted">অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+  <form id="loginForm">
+    <label>ইমেইল<input id="email" type="email" autocomplete="username" required></label><br>
+    <label>পাসওয়ার্ড<input id="password" type="password" autocomplete="current-password" required></label>
+    <div class="actions"><button type="submit">লগইন</button></div>
+  </form>
+  <div id="loginMsg" class="notice hidden" role="status"></div>
+</section>
+
 <section id="app" class="hidden">
-<div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h1>পণ্য ব্যবস্থাপনা</h1><p class="muted">নতুন পণ্য যোগ করুন, সম্পাদনা করুন অথবা প্রকাশনা বন্ধ করুন।</p></div><button id="logout" class="secondary">লগআউট</button></div><div id="status" class="notice hidden" role="status"></div></div>
-<section class="panel"><h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
-<form id="productForm"><input type="hidden" id="productId">
-<div class="formgrid">
-<label>পণ্যের নাম *<input id="name" required maxlength="120"></label>
-<label>ক্যাটাগরি *<input id="category" required placeholder="যেমন: ইয়ারবাড"></label>
-<label>দাম (৳) *<input id="price" type="number" min="0" step="1" required></label>
-<label>রেটিং (০–৫)<input id="rating" type="number" min="0" max="5" step=".1" value="4"></label>
-<label>ব্যাটারি / প্রধান স্পেক<input id="battery" placeholder="যেমন: ২০ ঘণ্টা"></label>
-<label>ওয়ারেন্টি<input id="warranty" placeholder="যেমন: ১ বছর"></label>
-<label>আইকন / ইমোজি<input id="icon" value="📦" maxlength="8"></label>
-<label>ছবির URL<input id="image" type="url" placeholder="https://..."></label>
-<label class="wide">ভালো দিক (কমা দিয়ে আলাদা করুন)<textarea id="pros" placeholder="ভালো সাউন্ড, দ্রুত চার্জ"></textarea></label>
-<label class="wide">কেনার লিংক (Daraz / affiliate URL) *<input id="link" type="url" required placeholder="https://..."></label>
-<label><span><input id="pick" type="checkbox" style="width:auto"> সম্পাদকের পছন্দ</span></label>
-<label><span><input id="published" type="checkbox" checked style="width:auto"> ওয়েবসাইটে প্রকাশ করুন</span></label>
-</div><div class="actions"><button type="submit">সংরক্ষণ করুন</button><button type="button" id="reset" class="secondary">ফর্ম খালি করুন</button></div>
-</form></section>
-<section class="panel"><h2>সব পণ্য</h2><div id="products"><p class="muted">লোড হচ্ছে…</p></div></section>
+  <section class="panel">
+    <div class="sectionhead"><div><h1>অ্যাডমিন ড্যাশবোর্ড</h1><p class="muted">ওয়েবসাইটের পরিসংখ্যান ও পণ্য ব্যবস্থাপনা</p></div><div class="actions"><button id="refreshStats" class="secondary">রিফ্রেশ</button><button id="logout" class="secondary">লগআউট</button></div></div>
+    <div id="status" class="notice hidden" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><h2>ভিজিটর রিপোর্ট</h2><span class="smallnote">আজ, গত ৭ দিন ও গত ৩০ দিনের হিসাব</span></div>
+    <div class="stats">
+      <div class="stat"><span>আজকের পেজ ভিউ</span><strong id="todayViews">—</strong></div>
+      <div class="stat"><span>আজকের ইউনিক ভিজিটর</span><strong id="todayVisitors">—</strong></div>
+      <div class="stat"><span>গত ৭ দিনের ভিউ</span><strong id="weekViews">—</strong></div>
+      <div class="stat"><span>গত ৭ দিনের ভিজিটর</span><strong id="weekVisitors">—</strong></div>
+      <div class="stat"><span>গত ৩০ দিনের ভিউ</span><strong id="monthViews">—</strong></div>
+      <div class="stat"><span>গত ৩০ দিনের ভিজিটর</span><strong id="monthVisitors">—</strong></div>
+      <div class="stat"><span>গত ৩০ দিনের পণ্য ক্লিক</span><strong id="monthClicks">—</strong></div>
+    </div>
+    <p id="statsMsg" class="smallnote">পরিসংখ্যান লোড হচ্ছে…</p>
+  </section>
+
+  <div class="twocol">
+    <section class="panel"><h2>গত ১৪ দিনের পেজ ভিউ</h2><div id="dailyChart" class="empty">লোড হচ্ছে…</div></section>
+    <section class="panel"><h2>ডিভাইস অনুযায়ী ভিজিট</h2><div id="deviceChart" class="empty">লোড হচ্ছে…</div></section>
+  </div>
+  <div class="twocol">
+    <section class="panel"><h2>ভিজিটের উৎস</h2><div id="sourceChart" class="empty">লোড হচ্ছে…</div></section>
+    <section class="panel"><h2>সবচেয়ে বেশি ক্লিক পাওয়া পণ্য</h2><div id="topProducts" class="empty">লোড হচ্ছে…</div></section>
+  </div>
+
+  <section class="panel">
+    <h2 id="formTitle">নতুন পণ্য যোগ করুন</h2>
+    <form id="productForm"><input type="hidden" id="productId">
+      <div class="formgrid">
+        <label>পণ্যের নাম *<input id="name" required maxlength="120"></label>
+        <label>ক্যাটাগরি *<input id="category" required placeholder="যেমন: ইয়ারবাড"></label>
+        <label>দাম (৳) *<input id="price" type="number" min="0" step="1" required></label>
+        <label>রেটিং (০–৫)<input id="rating" type="number" min="0" max="5" step=".1" value="4"></label>
+        <label>ব্যাটারি / প্রধান স্পেক<input id="battery" placeholder="যেমন: ২০ ঘণ্টা"></label>
+        <label>ওয়ারেন্টি<input id="warranty" placeholder="যেমন: ১ বছর"></label>
+        <label>আইকন / ইমোজি<input id="icon" value="📦" maxlength="8"></label>
+        <label>ছবির URL (ঐচ্ছিক)<input id="image" type="url" placeholder="https://..."></label>
+        <label class="wide">অথবা ছবি আপলোড করুন (JPG, PNG, WebP; সর্বোচ্চ ২ MB)<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="wide smallnote" id="uploadMsg">ছবি আপলোড করলে URL স্বয়ংক্রিয়ভাবে বসবে। URL ও ফাইল—দুটিই দিলে আপলোড করা ছবিটি ব্যবহার হবে।</div>
+        <label class="wide">ভালো দিক (কমা দিয়ে আলাদা করুন)<textarea id="pros" placeholder="ভালো সাউন্ড, দ্রুত চার্জ"></textarea></label>
+        <label class="wide">কেনার লিংক (Daraz / affiliate URL) *<input id="link" type="url" required placeholder="https://..."></label>
+        <label><span><input id="pick" type="checkbox"> সম্পাদকের পছন্দ</span></label>
+        <label><span><input id="published" type="checkbox" checked> ওয়েবসাইটে প্রকাশ করুন</span></label>
+      </div>
+      <div class="actions"><button type="submit" id="saveProduct">সংরক্ষণ করুন</button><button type="button" id="reset" class="secondary">ফর্ম খালি করুন</button></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><h2>সব পণ্য</h2><span id="productCount" class="smallnote"></span></div>
+    <div class="filters">
+      <input id="searchProducts" type="search" placeholder="পণ্যের নাম দিয়ে খুঁজুন…">
+      <select id="categoryFilter"><option value="">সব ক্যাটাগরি</option></select>
+    </div>
+    <div id="products"><p class="muted">লোড হচ্ছে…</p></div>
+  </section>
 </section>
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
 const cfg=window.GADGET_CONFIG||{}, $=id=>document.getElementById(id);
-let db=null, rows=[];
+let db=null, rows=[], currentUser=null;
 function message(id,msg,isError=false){const el=$(id);el.textContent=msg;el.classList.remove("hidden","error");if(isError)el.classList.add("error")}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function resetForm(){$("productForm").reset();$("productId").value="";$("icon").value="📦";$("rating").value="4";$("published").checked=true;$("formTitle").textContent="নতুন পণ্য যোগ করুন"}
-function formData(){const name=$("name").value.trim(),category=$("category").value.trim(),link=$("link").value.trim();if(!name||!category||!link)throw Error("নাম, ক্যাটাগরি ও কেনার লিংক দিতে হবে।");const u=new URL(link);if(!["https:","http:"].includes(u.protocol))throw Error("সঠিক ওয়েব লিংক দিন।");let image=$("image").value.trim();if(image){const iu=new URL(image);if(!["https:","http:"].includes(iu.protocol))throw Error("ছবির সঠিক URL দিন।");image=iu.href}
-return {name,category,price:Number($("price").value),rating:Number($("rating").value||0),battery:$("battery").value.trim(),warranty:$("warranty").value.trim(),icon:$("icon").value.trim()||"📦",image_url:image,pros:$("pros").value.split(",").map(x=>x.trim()).filter(Boolean),link:u.href,pick:$("pick").checked,published:$("published").checked}}
+function resetForm(){$("productForm").reset();$("productId").value="";$("icon").value="📦";$("rating").value="4";$("published").checked=true;$("formTitle").textContent="নতুন পণ্য যোগ করুন";$("uploadMsg").textContent="ছবি আপলোড করলে URL স্বয়ংক্রিয়ভাবে বসবে। URL ও ফাইল—দুটিই দিলে আপলোড করা ছবিটি ব্যবহার হবে।"}
+function formData(){const name=$("name").value.trim(),category=$("category").value.trim(),link=$("link").value.trim();if(!name||!category||!link)throw Error("নাম, ক্যাটাগরি ও কেনার লিংক দিতে হবে।");const u=new URL(link);if(!["https:","http:"].includes(u.protocol))throw Error("সঠিক ওয়েব লিংক দিন।");let image=$("image").value.trim();if(image){const iu=new URL(image);if(!["https:","http:"].includes(iu.protocol))throw Error("ছবির সঠিক URL দিন।");image=iu.href}return {name,category,price:Number($("price").value),rating:Number($("rating").value||0),battery:$("battery").value.trim(),warranty:$("warranty").value.trim(),icon:$("icon").value.trim()||"📦",image_url:image,pros:$("pros").value.split(",").map(x=>x.trim()).filter(Boolean),link:u.href,pick:$("pick").checked,published:$("published").checked}}
 async function verifyAdmin(user){const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();if(error||!data)throw Error("এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।")}
-async function load(){const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error)throw error;rows=data||[];render()}
-function render(){$("products").innerHTML=rows.length?rows.map(p=>'<div class="item"><div><strong>'+escapeHtml(p.name)+' · ৳'+Number(p.price).toLocaleString("bn-BD")+'</strong><small>'+escapeHtml(p.category)+' · '+(p.published?'<span class="pill">প্রকাশিত</span>':'<span class="pill off">লুকানো</span>')+'</small></div><div class="actions"><button class="secondary" data-edit="'+escapeHtml(p.id)+'">সম্পাদনা</button><button class="danger" data-delete="'+escapeHtml(p.id)+'">মুছুন</button></div></div>').join(""):'<p class="muted">এখনো কোনো পণ্য নেই। উপরের ফর্ম থেকে যোগ করুন।</p>'}
-async function showApp(user){await verifyAdmin(user);$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");await load()}
+async function load(){const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(error)throw error;rows=data||[];updateFilters();render()}
+function updateFilters(){const select=$("categoryFilter"),old=select.value,cats=[...new Set(rows.map(p=>p.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"bn"));select.innerHTML='<option value="">সব ক্যাটাগরি</option>'+cats.map(c=>'<option value="'+escapeHtml(c)+'">'+escapeHtml(c)+'</option>').join("");select.value=cats.includes(old)?old:""}
+function render(){const q=$("searchProducts").value.trim().toLowerCase(),cat=$("categoryFilter").value;const list=rows.filter(p=>(!cat||p.category===cat)&&(!q||String(p.name||"").toLowerCase().includes(q)));$("productCount").textContent=list.length+" / "+rows.length+"টি পণ্য";$("products").innerHTML=list.length?list.map(p=>'<div class="item"><div style="display:flex;gap:10px;align-items:center;min-width:0">'+(p.image_url?'<img class="preview" src="'+escapeHtml(p.image_url)+'" alt="">':'')+'<div><strong>'+escapeHtml(p.name)+' · ৳'+Number(p.price).toLocaleString("bn-BD")+'</strong><small>'+escapeHtml(p.category)+' · '+(p.published?'<span class="pill">প্রকাশিত</span>':'<span class="pill off">লুকানো</span>')+'</small></div></div><div class="actions"><button class="secondary" data-edit="'+escapeHtml(p.id)+'">সম্পাদনা</button><button class="danger" data-delete="'+escapeHtml(p.id)+'">মুছুন</button></div></div>').join(""):'<p class="muted">মিল পাওয়া যায়নি / কোনো পণ্য নেই।</p>'}
+async function uploadProductImage(){const file=$("imageFile").files[0];if(!file)return $("image").value.trim();if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("শুধু JPG, PNG বা WebP ছবি দিন।");if(file.size>2*1024*1024)throw Error("ছবির সাইজ ২ MB-এর কম হতে হবে।");$("uploadMsg").textContent="ছবি আপলোড হচ্ছে…";const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;const {error}=await db.storage.from("product-images").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(error)throw error;const {data}=db.storage.from("product-images").getPublicUrl(path);$("image").value=data.publicUrl;$("uploadMsg").textContent="ছবি আপলোড হয়েছে।";return data.publicUrl}
+function number(v){return Number(v||0).toLocaleString("bn-BD")}
+function renderBars(id,items,labelKey,valueKey){const el=$(id);if(!items||!items.length){el.innerHTML='<p class="empty">এখনো কোনো তথ্য নেই।</p>';return}const max=Math.max(1,...items.map(x=>Number(x[valueKey]||0)));el.innerHTML=items.map(x=>'<div class="barrow"><span>'+escapeHtml(x[labelKey]||"অজানা")+'</span><div class="barbg"><div class="bar" style="width:'+Math.max(2,Number(x[valueKey]||0)/max*100)+'%"></div></div><b>'+number(x[valueKey])+'</b></div>').join("")}
+async function loadStats(){ $("statsMsg").textContent="পরিসংখ্যান লোড হচ্ছে…";try{const {data,error}=await db.rpc("admin_stats");if(error)throw error;const s=data||{};$("todayViews").textContent=number(s.today?.views);$("todayVisitors").textContent=number(s.today?.visitors);$("weekViews").textContent=number(s.d7?.views);$("weekVisitors").textContent=number(s.d7?.visitors);$("monthViews").textContent=number(s.d30?.views);$("monthVisitors").textContent=number(s.d30?.visitors);$("monthClicks").textContent=number(s.clicks30);renderBars("dailyChart",(s.daily||[]).map(x=>({day:x.d?.slice(5)||"",views:x.views})),"day","views");renderBars("deviceChart",s.devices||[],"k","n");renderBars("sourceChart",s.sources||[],"k","n");$("topProducts").innerHTML=(s.top_products||[]).length?(s.top_products||[]).map(x=>'<div class="item"><strong>'+escapeHtml(x.name)+'</strong><span class="pill">'+number(x.clicks)+' ক্লিক</span></div>').join(""):'<p class="empty">এখনো কোনো পণ্য ক্লিকের তথ্য নেই।</p>';$("statsMsg").textContent="সর্বশেষ আপডেট: "+new Date().toLocaleString("bn-BD")}catch(err){$("statsMsg").textContent="পরিসংখ্যান পাওয়া যায়নি: "+err.message}}
+async function showApp(user){currentUser=user;await verifyAdmin(user);$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");await load();await loadStats()}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();try{if(!db)throw Error("config.js-এ Supabase URL ও anon key বসানো হয়নি।");const {data,error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)throw error;await showApp(data.user)}catch(err){message("loginMsg",err.message,true)}});
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
-$("productForm").addEventListener("submit",async e=>{e.preventDefault();try{const payload=formData(),id=$("productId").value;let result;if(id)result=await db.from("products").update(payload).eq("id",id);else result=await db.from("products").insert(payload);if(result.error)throw result.error;message("status",id?"পণ্য আপডেট হয়েছে।":"নতুন পণ্য যোগ হয়েছে।");resetForm();await load()}catch(err){message("status",err.message,true)}});
+$("refreshStats").onclick=loadStats;
+$("productForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("saveProduct");btn.disabled=true;try{const payload=formData();payload.image_url=await uploadProductImage()||payload.image_url;const id=$("productId").value;const result=id?await db.from("products").update(payload).eq("id",id):await db.from("products").insert(payload);if(result.error)throw result.error;message("status",id?"পণ্য আপডেট হয়েছে।":"নতুন পণ্য যোগ হয়েছে।");resetForm();await load()}catch(err){message("status",err.message,true)}finally{btn.disabled=false}});
 $("reset").onclick=resetForm;
-$("products").addEventListener("click",async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const p=rows.find(x=>String(x.id)===edit);if(!p)return;$("productId").value=p.id;for(const [id,val] of Object.entries({name:p.name,category:p.category,price:p.price,rating:p.rating,battery:p.battery,warranty:p.warranty,icon:p.icon,image:p.image_url,pros:(p.pros||[]).join(", "),link:p.link}))$(id).value=val??"";$("pick").checked=!!p.pick;$("published").checked=!!p.published;$("formTitle").textContent="পণ্য সম্পাদনা করুন";window.scrollTo({top:0,behavior:"smooth"})}if(del){if(!confirm("এই পণ্যটি মুছে ফেলবেন?"))return;const {error}=await db.from("products").delete().eq("id",del);if(error)message("status",error.message,true);else{message("status","পণ্য মুছে ফেলা হয়েছে।");await load()}}});
+$("searchProducts").addEventListener("input",render);$("categoryFilter").addEventListener("change",render);
+$("products").addEventListener("click",async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const p=rows.find(x=>String(x.id)===edit);if(!p)return;$("productId").value=p.id;for(const [id,val] of Object.entries({name:p.name,category:p.category,price:p.price,rating:p.rating,battery:p.battery,warranty:p.warranty,icon:p.icon,image:p.image_url,pros:(p.pros||[]).join(", "),link:p.link}))$(id).value=val??"";$("pick").checked=!!p.pick;$("published").checked=!!p.published;$("imageFile").value="";$("formTitle").textContent="পণ্য সম্পাদনা করুন";window.scrollTo({top:0,behavior:"smooth"})}if(del){if(!confirm("এই পণ্যটি মুছে ফেলবেন?"))return;const {error}=await db.from("products").delete().eq("id",del);if(error)message("status",error.message,true);else{message("status","পণ্য মুছে ফেলা হয়েছে।");await load()}}});
 (async()=>{try{if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_")||cfg.anonKey.includes("YOUR_"))throw Error("প্রথমে config.js এবং Supabase SQL সেটআপ সম্পন্ন করুন।");db=window.supabase.createClient(cfg.url,cfg.anonKey);const {data:{session}}=await db.auth.getSession();if(session)await showApp(session.user)}catch(err){message("loginMsg",err.message,true)}})();
-</script></body></html>
+</script>
+</body>
+</html>
