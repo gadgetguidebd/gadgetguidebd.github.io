@@ -84,34 +84,23 @@ footer a{color:var(--brand)}
 </div></div>
 
 <div class="wrap">
-<section id="products"><h2>বাছাই করা প্রোডাক্ট</h2><p class="sub">ক্যাটাগরি বেছে নিন বা উপরে খুঁজুন।</p>
-<div class="chips" id="chips" role="group" aria-label="ক্যাটাগরি"></div>
-<div class="grid" id="grid"></div></section>
-
-<section id="compare"><h2>পাশাপাশি তুলনা</h2><p class="sub">দাম, ব্যাটারি আর ওয়ারেন্টি এক নজরে।</p>
-<div class="tw"><table id="cmp"></table></div></section>
-
-<section id="how"><h2>আমরা কীভাবে রিভিউ করি</h2><p class="sub">প্রতিটা সুপারিশের পেছনে এই তিন ধাপ।</p>
-<div class="steps">
+<section id="products"><h2>বাছাই করা প্রোডাক্ট</h2><p class="sub">ক্যাটাগরি বেছে নিন বা উপরে খুঁজুন।</p><div class="chips" id="chips" role="group" aria-label="ক্যাটাগরি"></div><div class="grid" id="grid"></div></section>
+<section id="compare"><h2>পাশাপাশি তুলনা</h2><p class="sub">দাম, ব্যাটারি আর ওয়ারেন্টি এক নজরে।</p><div class="tw"><table id="cmp"></table></div></section>
+<section id="how"><h2>আমরা কীভাবে রিভিউ করি</h2><p class="sub">প্রতিটা সুপারিশের পেছনে এই তিন ধাপ।</p><div class="steps">
 <div class="step"><h3>তথ্য যাচাই করি</h3><p>বিক্রেতার দাবি, স্পেক ও ক্রেতাদের রিভিউ মিলিয়ে দেখি।</p></div>
 <div class="step"><h3>তুলনা করি</h3><p>একই দামের অন্য প্রোডাক্টের সাথে মিলিয়ে দেখি।</p></div>
 <div class="step"><h3>সৎ মত দিই</h3><p>ভালো আর খারাপ দুটোই লিখি, কোনো দিক লুকাই না।</p></div>
 </div></section>
-
 <section id="faq"><h2>সাধারণ প্রশ্ন</h2>
 <details><summary>এই সাইট থেকে কিনলে কি দাম বেশি পড়ে?</summary><p id="faq1"></p></details>
 <details><summary>দাম কি সবসময় ঠিক থাকে?</summary><p>Daraz-এ দাম প্রায়ই বদলায়। কেনার আগে বাটনে ক্লিক করে বর্তমান দাম দেখে নিন।</p></details>
 <details><summary>প্রোডাক্ট নকল হলে কী করব?</summary><p>অফিসিয়াল স্টোর বা ভেরিফায়েড সেলার থেকে কিনুন এবং রিটার্ন পলিসি দেখে নিন।</p></details>
 </section>
-
 <section><div class="about"><div><h3>আমাদের কথা</h3><p>আমরা সাধারণ ক্রেতাদের সঠিক গ্যাজেট বাছতে সাহায্য করি। প্রশ্ন বা পরামর্শ থাকলে আমাদের Facebook পেজে মেসেজ করুন।</p></div><a class="fb" id="fb" href="#" target="_blank" rel="noopener">Facebook পেজে যান</a></div></section>
 </div>
 </main>
 
-<footer><div class="wrap">
-<span id="disc"></span><br>
-যোগাযোগ: <a id="mail" href="#"></a> · © গ্যাজেট গাইড বিডি
-</div></footer>
+<footer><div class="wrap"><span id="disc"></span><br>যোগাযোগ: <a id="mail" href="#"></a> · © গ্যাজেট গাইড বিডি</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -122,6 +111,7 @@ const SITE={
   email:"example@email.com",   // আপনার আসল ইমেইল বসান
   affiliateActive:false        // Daraz অনুমোদন পেলে true করুন
 };
+
 let PRODUCTS=[],state="loading",cur="সব";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -129,53 +119,126 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?esc(u):"#";
 const bn=n=>"৳ "+Number(n).toLocaleString("bn-BD");
 const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r))+" "+r;
 
+let supabaseClient=null;
+let visitorId="";
+try{
+  visitorId=localStorage.getItem("ggbd_visitor_id")||"";
+  if(!visitorId){
+    visitorId=crypto.randomUUID();
+    localStorage.setItem("ggbd_visitor_id",visitorId);
+  }
+}catch(e){
+  visitorId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2));
+}
+
+// Supabase events টেবিলে ভিজিট ও পণ্যের ক্লিক সংরক্ষণ
+async function trackEvent(kind,productId=null){
+  if(!supabaseClient||!visitorId)return;
+  let source="direct";
+  try{
+    if(document.referrer)source=new URL(document.referrer).hostname;
+  }catch(e){}
+  const ua=navigator.userAgent||"";
+  const device=/tablet|ipad/i.test(ua)?"tablet":(/mobile|android|iphone/i.test(ua)?"mobile":"desktop");
+  try{
+    const {error}=await supabaseClient.from("events").insert({
+      kind:kind,
+      visitor:visitorId,
+      product_id:productId||null,
+      device:device,
+      source:source,
+      path:location.pathname
+    });
+    if(error)console.warn("Tracking error:",error.message);
+  }catch(error){
+    console.warn("Tracking request failed:",error.message);
+  }
+}
+
 function list(){
- let l=PRODUCTS.filter(p=>(cur==="সব"||p.cat===cur)&&p.name.toLowerCase().includes($("#q").value.trim().toLowerCase()));
- const s=$("#sort").value;
- if(s==="r")l=[...l].sort((a,b)=>b.rating-a.rating);
- if(s==="lo")l=[...l].sort((a,b)=>a.price-b.price);
- return l}
+  let l=PRODUCTS.filter(p=>(cur==="সব"||p.cat===cur)&&p.name.toLowerCase().includes($("#q").value.trim().toLowerCase()));
+  const s=$("#sort").value;
+  if(s==="r")l=[...l].sort((a,b)=>b.rating-a.rating);
+  if(s==="lo")l=[...l].sort((a,b)=>a.price-b.price);
+  return l;
+}
 
 function render(){
- // ক্যাটাগরি এখন সরাসরি প্রোডাক্ট থেকে তৈরি হয়
- const cats=["সব",...new Set(PRODUCTS.map(p=>p.cat).filter(Boolean))];
- if(!cats.includes(cur))cur="সব";
- $("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
- const l=list(),rel=SITE.affiliateActive?"sponsored noopener":"noopener";
- let msg="";
- if(state==="loading")msg="প্রোডাক্ট লোড হচ্ছে…";
- else if(state==="error")msg="প্রোডাক্ট লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।";
- else if(!PRODUCTS.length)msg="এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।";
- else if(!l.length)msg="কোনো প্রোডাক্ট মেলেনি। অন্য শব্দ বা ক্যাটাগরি চেষ্টা করুন।";
- $("#grid").innerHTML=msg?`<div class="empty">${msg}</div>`:l.map(p=>`<article class="card">${p.pick?'<span class="badge">সম্পাদকের পছন্দ</span>':''}${p.image?`<img class="pi" src="${safeUrl(p.image)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="ph" aria-hidden="true">${esc(p.icon)}</div>`}<span class="tag">${esc(p.cat)}</span><h3>${esc(p.name)}</h3>${p.rating>0?`<div class="rating">${stars(p.rating)}</div>`:""}<div class="price">${bn(p.price)}</div><ul>${p.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn" href="${safeUrl(p.link)}" target="_blank" rel="${rel}">বর্তমান দাম দেখুন</a></article>`).join("");
- $("#cmp").innerHTML=`<tr><th>প্রোডাক্ট</th><th>দাম</th><th>রেটিং</th><th>ব্যাটারি</th><th>ওয়ারেন্টি</th><th></th></tr>`+l.map(p=>`<tr><td>${esc(p.name)}</td><td>${bn(p.price)}</td><td>${p.rating>0?p.rating+"/৫":"—"}</td><td>${esc(p.battery)}</td><td>${esc(p.warranty)}</td><td><a href="${safeUrl(p.link)}" target="_blank" rel="${rel}">লিংক</a></td></tr>`).join("");
+  const cats=["সব",...new Set(PRODUCTS.map(p=>p.cat).filter(Boolean))];
+  if(!cats.includes(cur))cur="সব";
+  $("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  const l=list(),rel=SITE.affiliateActive?"sponsored noopener":"noopener";
+  let msg="";
+  if(state==="loading")msg="প্রোডাক্ট লোড হচ্ছে…";
+  else if(state==="error")msg="প্রোডাক্ট লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।";
+  else if(!PRODUCTS.length)msg="এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।";
+  else if(!l.length)msg="কোনো প্রোডাক্ট মেলেনি। অন্য শব্দ বা ক্যাটাগরি চেষ্টা করুন।";
+  $("#grid").innerHTML=msg?`<div class="empty">${msg}</div>`:l.map(p=>`<article class="card">${p.pick?'<span class="badge">সম্পাদকের পছন্দ</span>':''}${p.image?`<img class="pi" src="${safeUrl(p.image)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="ph" aria-hidden="true">${esc(p.icon)}</div>`}<span class="tag">${esc(p.cat)}</span><h3>${esc(p.name)}</h3>${p.rating>0?`<div class="rating">${stars(p.rating)}</div>`:""}<div class="price">${bn(p.price)}</div><ul>${p.pros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a class="btn" data-product-id="${esc(p.id)}" href="${safeUrl(p.link)}" target="_blank" rel="${rel}">বর্তমান দাম দেখুন</a></article>`).join("");
+  $("#cmp").innerHTML=`<tr><th>প্রোডাক্ট</th><th>দাম</th><th>রেটিং</th><th>ব্যাটারি</th><th>ওয়ারেন্টি</th><th></th></tr>`+l.map(p=>`<tr><td>${esc(p.name)}</td><td>${bn(p.price)}</td><td>${p.rating>0?p.rating+"/৫":"—"}</td><td>${esc(p.battery)}</td><td>${esc(p.warranty)}</td><td><a data-product-id="${esc(p.id)}" href="${safeUrl(p.link)}" target="_blank" rel="${rel}">লিংক</a></td></tr>`).join("");
 }
 
-document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.c;render()}});
-$("#q").addEventListener("input",render);$("#sort").addEventListener("change",render);
+// ক্যাটাগরি বাটন এবং পণ্যের লিংকে ক্লিক ট্র্যাক
+document.addEventListener("click",e=>{
+  const chip=e.target.closest(".chip");
+  if(chip){
+    cur=chip.dataset.c;
+    render();
+  }
+  const productLink=e.target.closest("a[data-product-id]");
+  if(productLink){
+    trackEvent("click",productLink.dataset.productId);
+  }
+});
+$("#q").addEventListener("input",render);
+$("#sort").addEventListener("change",render);
 
 $("#fb").href=SITE.facebook;
-$("#mail").href="mailto:"+SITE.email;$("#mail").textContent=SITE.email;
+$("#mail").href="mailto:"+SITE.email;
+$("#mail").textContent=SITE.email;
 $("#bar").hidden=!SITE.affiliateActive;
 $("#disc").innerHTML=SITE.affiliateActive
- ?"<strong>অ্যাফিলিয়েট ঘোষণা:</strong> এই সাইটের কিছু লিংক অ্যাফিলিয়েট লিংক। সেগুলো থেকে কিনলে আমরা কমিশন পেতে পারি। দাম ও স্টক বিক্রেতার সাইটে বদলাতে পারে।"
- :"দাম ও স্টক Daraz-এ বদলাতে পারে। এখানকার তথ্য Daraz-এর লিস্টিং থেকে নেওয়া।";
+  ?"<strong>অ্যাফিলিয়েট ঘোষণা:</strong> এই সাইটের কিছু লিংক অ্যাফিলিয়েট লিংক। সেগুলো থেকে কিনলে আমরা কমিশন পেতে পারি। দাম ও স্টক বিক্রেতার সাইটে বদলাতে পারে।"
+  :"দাম ও স্টক Daraz-এ বদলাতে পারে। এখানকার তথ্য Daraz-এর লিস্টিং থেকে নেওয়া।";
 $("#faq1").textContent=SITE.affiliateActive
- ?"না। আপনি Daraz-এর মূল দামেই কেনেন। আমরা বিক্রেতার কাছ থেকে সামান্য কমিশন পাই।"
- :"না। আপনি Daraz-এ যে দাম দেখেন, সেই দামেই কেনেন।";
+  ?"না। আপনি Daraz-এর মূল দামেই কেনেন। আমরা বিক্রেতার কাছ থেকে সামান্য কমিশন পাই।"
+  :"না। আপনি Daraz-এ যে দাম দেখেন, সেই দামেই কেনেন।";
 
 async function loadSavedProducts(){
- const cfg=window.GADGET_CONFIG||{};
- if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_")||cfg.anonKey.includes("YOUR_")){state="ready";render();return}
- try{
-  const client=window.supabase.createClient(cfg.url,cfg.anonKey);
-  const {data,error}=await client.from("products").select("*").eq("published",true).order("created_at",{ascending:false});
-  if(error)throw error;
-  PRODUCTS=(data||[]).map(p=>({cat:p.category||"অন্যান্য",icon:p.icon||"📦",name:p.name,price:Number(p.price)||0,rating:Number(p.rating)||0,battery:p.battery||"—",warranty:p.warranty||"—",pros:Array.isArray(p.pros)?p.pros:[],pick:!!p.pick,link:p.link||"#",image:p.image_url||""}));
-  state="ready";
- }catch(err){console.warn("Saved products could not be loaded:",err.message);state="error";}
- render();
+  const cfg=window.GADGET_CONFIG||{};
+  if(!cfg.url||!cfg.anonKey||cfg.url.includes("YOUR_")||cfg.anonKey.includes("YOUR_")){
+    state="ready";
+    render();
+    return;
+  }
+  try{
+    supabaseClient=window.supabase.createClient(cfg.url,cfg.anonKey);
+    // প্রতিবার নতুন পেজ ভিজিটে একটি view event রেকর্ড হবে
+    trackEvent("view");
+
+    const {data,error}=await supabaseClient.from("products").select("*").eq("published",true).order("created_at",{ascending:false});
+    if(error)throw error;
+    PRODUCTS=(data||[]).map(p=>({
+      id:p.id,
+      cat:p.category||"অন্যান্য",
+      icon:p.icon||"📦",
+      name:p.name,
+      price:Number(p.price)||0,
+      rating:Number(p.rating)||0,
+      battery:p.battery||"—",
+      warranty:p.warranty||"—",
+      pros:Array.isArray(p.pros)?p.pros:[],
+      pick:!!p.pick,
+      link:p.link||"#",
+      image:p.image_url||""
+    }));
+    state="ready";
+  }catch(err){
+    console.warn("Saved products could not be loaded:",err.message);
+    state="error";
+  }
+  render();
 }
+
 render();
 loadSavedProducts();
 </script>
